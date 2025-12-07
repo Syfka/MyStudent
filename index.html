@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>MyStudyHub — Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-layout">
+    <div class="side-flex">
+
+      <!-- LEFT: logo square (replace with your own image if you want) -->
+      <div class="side-card square center" id="logo_box">
+
+        <img src="Image/logo.png" alt="Logo" 
+             style="max-width:90%;max-height:90%;border-radius:8px">
+
+    
+      </div>
+
+      <!-- RIGHT: login form -->
+      <div class="side-card form-wrap">
+        <h2>Welcome back</h2>
+        <p class="side-p">Login to access your student portal — courses, timetable, announcements and settings.</p>
+
+        <form id="form_login" class="mt-4">
+          <label class="small">Username</label>
+          <input id="login_username" class="input" type="text" required>
+
+          <label class="small">Password</label>
+          <input id="login_password" class="input" type="password" required>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Login</button>
+            <button class="btn btn-ghost" type="button" data-theme-toggle title="Toggle theme">Theme</button>
+          </div>
+
+          <p class="small" style="margin-top:12px">
+            Don't have an account? <a href="register.html">Register</a>
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <!-- Footer -->
+<footer class="footer">
+    <p>© 2025 MyStudent Made with ❤️ by Syaf</p>
+  </footer>
+</body>
+</html>
+
+
+
+

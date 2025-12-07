@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>MyStudyHub — Timetable</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">MyStudent</div>
+    <div class="side-username">Loading...</div>
+    <nav class="nav">
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="courses.html">📚 Courses</a>
+      <a href="timetable.html" class="active">📅 Timetable</a>
+      <a href="notes.html">📝 Notes</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="settings.html">⚙️ Settings</a>
+      <a href="#" data-logout style="margin-top:12px;color:#ff4d6d">Logout</a>
+    </nav>
+  </div>
+
+  <div class="top-controls">
+    <button class="btn-circle" data-theme-toggle>🌓</button>
+  </div>
+
+  <main class="main container">
+    <div class="header-row">
+      <div>
+        <div class="h1">Timetable</div>
+        <div class="sub">Your weekly schedule</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <table class="table" id="timetable_wrap">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Time</th>
+            <th>Course</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Timetable rows will be rendered by script.js -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+<script src="script.js"></script>
+<!-- Footer -->
+<footer class="footer">
+    <p>© 2025 MyStudent Made with ❤️ by Syaf</p>
+  </footer>
+</body>
+</html>

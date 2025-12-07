@@ -1,0 +1,120 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>MyStudyHub — Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">MyStudent</div>
+    <div class="side-username">Loading...</div>
+    <nav class="nav">
+      <a href="dashboard.html" class="active">📊 Dashboard</a>
+      <a href="courses.html">📚 Courses</a>
+      <a href="timetable.html">📅 Timetable</a>
+      <a href="notes.html">📝 Notes</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="settings.html">⚙️ Settings</a>
+      <a href="#" data-logout style="margin-top:12px;color:#ff4d6d">Logout</a>
+    </nav>
+  </div>
+
+  <div class="top-controls">
+    <button class="btn-circle" data-theme-toggle title="Toggle theme">🌓</button>
+  </div>
+
+  <main class="main container">
+    <div class="header-row">
+      <div>
+        <div class="h1">Welcome back</div>
+        <div class="sub">Quick overview of your student activities</div>
+      </div>
+      <div class="right">
+        <span class="badge">Student Portal</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Enrolled Courses</h3>
+        <p class="small">View your active courses. <strong id="count_courses">3</strong></p>
+      </div>
+
+      <div class="card">
+        <h3>Announcements</h3>
+        <p class="small">Latest news & updates.</p>
+      </div>
+
+      <div class="card">
+        <h3>Timetable</h3>
+        <p class="small">Your weekly schedule.</p>
+      </div>
+    </div>
+
+    <section style="margin-top:20px">
+      <div class="card">
+        <h3>Recent Announcements</h3>
+        <div id="ann_wrap" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- New Chart Section -->
+    <div class="card" style="margin-top:20px">
+      <h3>Progress Overview</h3>
+      <canvas id="dashboardChart" style="margin-top:12px"></canvas>
+    </div>
+
+  </main>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+  // Dashboard Chart
+  document.addEventListener('DOMContentLoaded', () => {
+    if(document.getElementById('dashboardChart')){
+      const ctx = document.getElementById('dashboardChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Web Development', 'Database Systems', 'UI/UX Design'],
+          datasets: [{
+            label: 'Completed Assignments',
+            data: [3, 1, 2], // demo numbers
+            backgroundColor: [
+              'rgba(255,106,163,0.6)',
+              'rgba(74,163,255,0.6)',
+              'rgba(255,193,7,0.6)'
+            ],
+            borderColor: [
+              'rgba(255,106,163,1)',
+              'rgba(74,163,255,1)',
+              'rgba(255,193,7,1)'
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive:true,
+          plugins:{
+            legend:{ display:true, position:'top' },
+            title:{ display:true, text:'Course Progress Overview' }
+          },
+          scales:{
+            y:{ beginAtZero:true, stepSize:1 }
+          }
+        }
+      });
+    }
+  });
+  </script>
+  <!-- Footer -->
+<footer class="footer">
+    <p>© 2025 MyStudent Made with ❤️ by Syaf</p>
+  </footer>
+</body>
+</html>
+

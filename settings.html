@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>MyStudyHub — Settings</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">MyStudent</div>
+    <div class="side-username">Loading...</div>
+    <nav class="nav">
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="courses.html">📚 Courses</a>
+      <a href="timetable.html">📅 Timetable</a>
+      <a href="notes.html">📝 Notes</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="settings.html" class="active">⚙️ Settings</a>
+      <a href="#" data-logout style="margin-top:12px;color:#ff4d6d">Logout</a>
+    </nav>
+  </div>
+
+  <div class="top-controls">
+    <button class="btn-circle" data-theme-toggle>🌓</button>
+  </div>
+
+  <main class="main container">
+    <div class="header-row">
+      <div><div class="h1">Settings</div><div class="sub">Customize your portal</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Theme</h3>
+      <p class="small">Toggle the portal theme</p>
+      <div style="margin-top:10px">
+        <button class="btn btn-primary" data-theme-toggle>Toggle Theme</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3>Account</h3>
+      <p class="small">Delete your account (demo)</p>
+      <div style="margin-top:10px">
+        <button class="btn btn-ghost" onclick="if(confirm('Delete account? This will remove your user data (demo).')){ 
+            const u = localStorage.getItem('msh_logged'); 
+            let us = JSON.parse(localStorage.getItem('msh_users')||'[]'); 
+            us = us.filter(x=> x.username !== u); 
+            localStorage.setItem('msh_users', JSON.stringify(us)); 
+            localStorage.removeItem('msh_logged'); window.location.href='index.html'; }">Delete Account</button>
+      </div>
+    </div>
+  </main>
+
+<script src="script.js"></script>
+<!-- Footer -->
+<footer class="footer">
+    <p>© 2025 MyStudent Made with ❤️ by Syaf</p>
+  </footer>
+</body>
+</html>

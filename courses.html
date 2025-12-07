@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>MyStudyHub — Courses</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">MyStudyHub</div>
+    <div class="side-username">Loading...</div>
+    <nav class="nav">
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="courses.html" class="active">📚 Courses</a>
+      <a href="timetable.html">📅 Timetable</a>
+      <a href="notes.html">📝 Notes</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="settings.html">⚙️ Settings</a>
+      <a href="#" data-logout style="margin-top:12px;color:#ff4d6d">Logout</a>
+    </nav>
+  </div>
+
+  <div class="top-controls">
+    <button class="btn-circle" data-theme-toggle>🌓</button>
+  </div>
+
+  <main class="main container">
+    <div class="header-row">
+      <div><div class="h1">Courses</div><div class="sub">Your enrolled courses</div></div>
+    </div>
+
+    <!-- Add Course Form -->
+    <div class="card">
+      <form id="course_form">
+        <label class="small">Course Code</label>
+        <input id="course_code" class="input" required>
+        <label class="small">Course Title</label>
+        <input id="course_title" class="input" required>
+        <label class="small">Lecturer</label>
+        <input id="course_lecturer" class="input" required>
+        <label class="small">Credits</label>
+        <input id="course_credit" class="input" type="number" min="1" required>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Add Course</button>
+          <button class="btn btn-ghost" type="button" onclick="renderCourses()">Refresh</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Courses Grid -->
+    <div id="courses_wrap" style="margin-top:16px"></div>
+
+  </main>
+
+  <script src="script.js"></script>
+  <!-- Footer -->
+<footer class="footer">
+    <p>© 2025 MyStudent Made with ❤️ by Syaf</p>
+  </footer>
+  
+</body>
+</html>
+
+

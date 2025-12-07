@@ -1,0 +1,86 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg1:#fff6fb; --bg2:#e8f6ff; --text:#0f1724;
+  --card: rgba(255,255,255,0.86);
+  --muted:#6b7280; --accent1:#ff6aa3; --accent2:#4aa3ff;
+  --glass: rgba(255,255,255,0.65);
+}
+.dark {
+  --bg1:#071028; --bg2:#0b1220; --text:#dadfe6;
+  --card: rgba(20,22,30,0.55);
+  --muted:#9aa4b2; --glass: rgba(20,22,30,0.55);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:'Poppins',sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--text);transition:all .25s}
+a{color:inherit;text-decoration:none}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  width:260px;height:calc(100vh - 48px);position:fixed;left:24px;top:24px;padding:22px;border-radius:16px;
+  background:var(--glass);backdrop-filter:blur(8px);box-shadow:0 6px 30px rgba(16,24,40,0.06);
+}
+.brand{font-weight:700;font-size:20px;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;color:transparent;margin-bottom:8px}
+.side-username{font-size:13px;color:var(--muted);margin-bottom:14px}
+.nav a{display:block;padding:10px;border-radius:10px;margin:6px 0;color:var(--text);font-weight:500}
+.nav a.active, .nav a:hover{background:linear-gradient(90deg,rgba(255,255,255,0.14),rgba(255,255,255,0.08))}
+
+/* ---------- Top controls ---------- */
+.top-controls{position:fixed;right:36px;top:28px;display:flex;gap:8px;align-items:center;z-index:40}
+.btn-circle{width:44px;height:44px;border-radius:10px;border:none;cursor:pointer;background:var(--glass);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(2,6,23,0.06)}
+
+/* ---------- Main / Grid ---------- */
+.main{margin-left:320px;padding:44px 40px 80px;min-height:100vh}
+.header-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.h1{font-size:22px;font-weight:700}
+.sub{color:var(--muted);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,0.04)}
+.card h3{margin:0;font-size:15px;font-weight:600}
+.card p{margin:10px 0 0;color:var(--muted);font-size:13px}
+
+/* ---------- Forms & inputs ---------- */
+.input, textarea, select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);background:transparent;margin-top:8px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-actions{display:flex;gap:8px;align-items:center;margin-top:12px}
+.btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+.btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white}
+.btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text)}
+
+/* ---------- Login / Register layout ---------- */
+.login-layout{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+.side-card{width:420px;height:520px;border-radius:18px;background:var(--card);backdrop-filter:blur(8px);padding:28px;box-shadow:0 12px 40px rgba(2,6,23,0.06)}
+.side-flex{display:flex;gap:24px;align-items:center;justify-content:center;height:100%}
+.square{width:360px;height:420px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:white;font-weight:700;font-size:26px}
+.form-wrap{width:360px}
+.small{font-size:13px;color:var(--muted)}
+
+/* helpers/responsive */
+.right{margin-left:auto}
+.center{text-align:center}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,0.06);font-weight:600;font-size:12px}
+@media (max-width:900px){
+  .sidebar{display:none}
+  .main{margin-left:24px;padding:20px}
+  .side-flex{flex-direction:column;gap:16px}
+  .side-card{width:100%;max-width:640px}
+  .square, .form-wrap{width:100%}
+}
+/* ---------- Footer ---------- */
+.footer{
+    margin-top:40px;
+    padding:16px 24px;
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+    background:var(--glass);
+    border-radius:12px;
+    backdrop-filter:blur(8px);
+    box-shadow:0 6px 20px rgba(2,6,23,0.06);
+  }
+  
+
+
